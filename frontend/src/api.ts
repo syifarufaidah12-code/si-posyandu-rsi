@@ -56,7 +56,7 @@ export class GagalApi extends Error {
 
 /** Batas waktu menunggu jawaban server; lebih dari ini permintaan dibatalkan (ERR-SYS-05). */
 const WAKTU_TUNGGU_MS = 20_000;
-
+const API_BASE = import.meta.env.VITE_API_URL ?? '';
 export interface Respon<T> {
   data: T;
   message: string;
@@ -75,7 +75,7 @@ export async function api<T>(method: string, path: string, body?: unknown): Prom
   let res: Response;
   let json: { status: string; data: T; message: string; errors: ErrorApi[] | null };
   try {
-    res = await fetch(`/api/v1${path}`, {
+    res = await fetch(`${API_BASE}/api/v1${path}`, {
       method,
       headers: { 'Content-Type': 'application/json', ...(sesi ? { 'x-id-sesi': sesi.id_sesi } : {}) },
       body: body === undefined ? undefined : JSON.stringify(body),
