@@ -72,10 +72,12 @@ export async function api<T>(method: string, path: string, body?: unknown): Prom
   // Permintaan dibatalkan bila server tidak menjawab dalam WAKTU_TUNGGU_MS (layar tidak diam selamanya)
   const pembatal = new AbortController();
   const pewaktu = setTimeout(() => pembatal.abort(), WAKTU_TUNGGU_MS);
+  const API_BASE = import.meta.env.VITE_API_URL ?? '';
+
   let res: Response;
   let json: { status: string; data: T; message: string; errors: ErrorApi[] | null };
   try {
-    res = await fetch(`/api/v1${path}`, {
+    res = await fetch(`${API_BASE}/api/v1${path}`, {
       method,
       headers: { 'Content-Type': 'application/json', ...(sesi ? { 'x-id-sesi': sesi.id_sesi } : {}) },
       body: body === undefined ? undefined : JSON.stringify(body),
