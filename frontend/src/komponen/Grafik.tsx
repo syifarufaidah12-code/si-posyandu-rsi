@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { angka, formatTanggal } from '../api';
-import kms from '../data/kms-bbu.json';
+import kmsBbu from '../data/kms-bbu';
 
 /** Satu deret data untuk grafik garis. */
 export interface Deret {
